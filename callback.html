@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connected – Or Kitchen Publisher</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>Authorization result</h1><div id="r">Reading…</div>
+<script>
+const p=new URLSearchParams(location.search);const r=document.getElementById('r');
+if(p.get('code')){r.innerHTML='<p>✅ TikTok authorization received. Copy this code and send it to your assistant:</p><pre style="white-space:pre-wrap;word-break:break-all;background:#f3f3f3;padding:12px;border-radius:8px" id="c"></pre><button onclick="navigator.clipboard.writeText(document.getElementById(\'c\').textContent)">Copy</button>';document.getElementById('c').textContent=p.get('code');}
+else if(p.get('error')){r.textContent='❌ '+p.get('error')+': '+(p.get('error_description')||'');}
+else r.textContent='No authorization data in this link.';
+</script></body></html>

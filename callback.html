@@ -3,7 +3,11 @@
 <h1>Authorization result</h1><div id="r">Reading…</div>
 <script>
 const p=new URLSearchParams(location.search);const r=document.getElementById('r');
-if(p.get('code')){r.innerHTML='<p>✅ TikTok authorization received. Copy this code and send it to your assistant:</p><pre style="white-space:pre-wrap;word-break:break-all;background:#f3f3f3;padding:12px;border-radius:8px" id="c"></pre><button onclick="navigator.clipboard.writeText(document.getElementById(\'c\').textContent)">Copy</button>';document.getElementById('c').textContent=p.get('code');}
+function copyCode(){const t=document.getElementById('c');const v=t.value;t.focus();t.select();
+let ok=false;try{ok=document.execCommand('copy');}catch(e){}
+if(navigator.clipboard){navigator.clipboard.writeText(v).then(()=>done(true),()=>done(ok));}else done(ok);}
+function done(ok){document.getElementById('s').textContent=ok?'✅ Copied! Now paste it to your assistant.':'Select the code above and copy it manually (Cmd+C).';}
+if(p.get('code')){r.innerHTML='<p>✅ Authorization received. Copy this code and send it to your assistant:</p><textarea id="c" readonly rows="4" style="width:100%;font-family:monospace;font-size:14px;padding:12px;border-radius:8px;background:#f3f3f3"></textarea><p><button onclick="copyCode()" style="font-size:18px;padding:8px 20px">Copy code</button> <span id="s"></span></p>';document.getElementById('c').value=p.get('code');}
 else if(p.get('error')){r.textContent='❌ '+p.get('error')+': '+(p.get('error_description')||'');}
 else r.textContent='No authorization data in this link.';
 </script></body></html>
